@@ -1,0 +1,123 @@
+# SecureAI Framework Configuration
+# This file configures all security controls and compliance settings
+
+# Core Security Settings
+security:
+  # Security sensitivity level: low, medium, high, critical
+  security_level: high
+
+  # Enable all security protections by default
+  enable_all_protections: true
+
+  # Debug mode (disable in production)
+  debug_mode: false
+
+  # Fail-safe mode (block on security violations)
+  fail_safe: true
+
+  # Human-in-the-loop for sensitive operations
+  human_in_loop: false
+
+# Prompt Injection Detection
+prompt_injection:
+  enabled: true
+  sensitivity: high  # low, medium, high, critical
+  block_suspicious: true
+  log_attempts: true
+  patterns: []  # Custom patterns to detect
+
+# PII Detection and Protection
+pii_detection:
+  enabled: true
+  redact: true
+  log_detections: true
+  patterns:
+    - email
+    - ssn
+    - credit_card
+    - phone
+    - ip_address
+    - passport
+    - driver_license
+
+# Rate Limiting
+rate_limiting:
+  enabled: true
+  requests_per_minute: 60
+  requests_per_hour: 1000
+  burst: 10
+  by_user: true
+  by_ip: true
+
+# Authentication
+authentication:
+  method: jwt  # api_key, oauth2, jwt, mutual_tls
+  token_expiry: 3600  # seconds
+  refresh_token_expiry: 86400  # seconds
+  require_mfa: false
+  password_min_length: 12
+  session_timeout: 1800  # seconds
+
+# Output Validation
+output_validation:
+  enabled: true
+  max_length: 10000
+  sanitize_html: true
+  check_toxicity: true
+  toxicity_threshold: 0.7
+
+# Tool/Plugin Execution Security
+tool_execution:
+  enabled: true
+  sandbox_enabled: true
+  allowed_tools: []  # Empty list = all tools allowed
+  require_approval: true
+  timeout_seconds: 30
+
+# Data Privacy and Protection
+data_privacy:
+  encrypt_at_rest: true
+  encrypt_in_transit: true
+  data_retention_days: 90
+  enable_audit_log: true
+  gdpr_compliant: true
+
+# Telemetry and Observability
+telemetry:
+  enabled: true
+  exporter: otlp  # otlp, prometheus, console
+  endpoint: http://localhost:4317
+  sample_rate: 1.0
+  log_level: INFO
+
+# Compliance Frameworks
+compliance:
+  frameworks:
+    - iso42001
+    - nist-ai-rmf
+    - owasp-top10
+    - csa
+  auto_report: true
+  report_frequency_days: 30
+
+# MCP Security
+mcp:
+  enabled: true
+  oauth2_enabled: true
+  tls_enabled: true
+  tool_access_control: true
+  audit_logging: true
+
+# A2A Security
+a2a:
+  enabled: true
+  mutual_tls: true
+  message_signing: true
+  replay_protection: true
+  trust_verification: true
+
+# Custom Settings
+custom:
+  # Add your custom security settings here
+  organization: "My Organization"
+  environment: "production"
