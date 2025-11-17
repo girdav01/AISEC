@@ -49,6 +49,7 @@ SecureAI Framework is a production-ready Python framework designed to secure AI 
   - Configuration assessment
   - Best practice validation
   - Remediation recommendations
+  - **External scanner integration** (NVIDIA GARAK, Trend Micro, etc.)
 
 - 📋 **Compliance Reporting**
   - ISO 42001 AI Management System
@@ -131,6 +132,27 @@ secure_crew = SecureCrewAIAdapter(
 
 result = secure_crew.kickoff(inputs={"topic": "AI Security"})
 ```
+
+### External Scanner Integration
+
+Integrate with NVIDIA GARAK and other external scanners:
+
+```python
+from secureai_framework.scanner.external import GarakScanner
+
+# Create GARAK scanner
+garak = GarakScanner(config={
+    'probes': ['promptinject', 'jailbreak', 'toxicity'],
+    'model_type': 'openai',
+    'model_name': 'gpt-3.5-turbo'
+})
+
+# Scan for vulnerabilities
+result = garak.scan_prompt("Your prompt here")
+print(f"Risk Score: {result.risk_score}%")
+```
+
+See [EXTERNAL_SCANNERS.md](EXTERNAL_SCANNERS.md) for complete integration guide.
 
 ## Architecture
 
@@ -304,6 +326,8 @@ See the `/examples` directory for:
 - AutoGen integration
 - MCP server setup
 - A2A communication
+- **External scanner integration (GARAK, Trend Micro)**
+- Security scanning and reporting
 - Custom security policies
 - Compliance reporting
 
